@@ -105,6 +105,17 @@ Extracts from pi-mono / Pi coding agent
   - Reasoning/thinking blocks
   - Session metadata, model changes, and compaction summaries
 
+### 10. `extract_droid.py`
+Extracts from Droid CLI (Factory)
+- **Searches**: `~/.factory/sessions/` recursively across workspace subdirectories
+- **Formats**: JSONL session files plus per-session `.settings.json` sidecars
+- **Includes**:
+  - User/assistant messages
+  - Tool use and results
+  - Reasoning/thinking blocks
+  - Todo and compaction snapshots
+  - Session metadata and optional settings metadata
+
 ## 🚀 Quick Start
 
 ### Installation
@@ -144,6 +155,9 @@ python3 extract_opencode.py
 # Extract from pi-mono / Pi
 python3 extract_pi_mono.py
 
+# Extract from Droid CLI
+python3 extract_droid.py
+
 # Extract from ALL tools at once
 ./extract_all.sh
 ```
@@ -162,7 +176,8 @@ extracted_data/
 ├── windsurf_conversations_20250116_143130.jsonl
 ├── continue_conversations_20250116_143145.jsonl
 ├── opencode_conversations_20250116_143200.jsonl
-└── pi_mono_conversations_20250116_143215.jsonl
+├── pi_mono_conversations_20250116_143215.jsonl
+└── droid_conversations_20250116_143230.jsonl
 ```
 
 ## 📊 Output Format
@@ -257,6 +272,17 @@ Each script follows this pattern:
   - `message`: Conversation messages (`user`, `assistant`, `toolResult`, `bashExecution`)
   - `model_change`, `thinking_level_change`, `session_info`
   - `compaction`, `branch_summary`, `custom_message`
+
+#### Droid CLI (Factory)
+- **Format**: JSONL (one event per line) plus optional JSON sidecar metadata
+- **Location**: `~/.factory/sessions/[workspace]/[sessionId].jsonl`
+- **Sidecar**: `~/.factory/sessions/[workspace]/[sessionId].settings.json`
+- **Events**:
+  - `session_start`: Session metadata (title, owner, cwd, session type)
+  - `message`: User/assistant messages with content blocks
+  - `todo_state`: Todo list snapshots
+  - `compaction_state`: Compaction summary snapshots
+  - `session_end`: Session end timestamp when present
 
 ## 🎓 Understanding the Data
 
